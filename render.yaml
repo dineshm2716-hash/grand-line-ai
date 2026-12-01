@@ -1,0 +1,23 @@
+# Render Blueprint for the Spring Boot backend.
+# Secrets marked sync:false are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: grand-line-ai-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_MODEL
+        value: gemini-flash-lite-latest
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false   # your Vercel URL, e.g. https://grand-line-ai.vercel.app
+      - key: FRONTEND_URL
+        sync: false   # same Vercel URL
